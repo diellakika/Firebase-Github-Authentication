@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="sq">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kyçu me GitHub</title>
+</head>
+<body>
+  <h1>Kyçu përmes GitHub</h1>
+  <button id="githubBtn">Kyçu me GitHub</button>
+  <pre id="out" style="white-space:pre-wrap"></pre>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.1/firebase-app.js";
+    import { getAuth, signInWithPopup, GithubAuthProvider } from "https://www.gstatic.com/firebasejs/10.13.1/firebase-auth.js";
+    // (Analytics s’na duhet këtu, ndaj e lashë jashtë për thjeshtësi)
+
+    // VETËM OBJEKTI i config-ut (nga Project settings → Web app → Config)
+    const firebaseConfig = {
+      apiKey: "AIzaSyC7N48UGd7np5uEtcJs5DuH1DTEToBhBM4",
+      authDomain: "projekti1-642e0.firebaseapp.com",
+      projectId: "projekti1-642e0",
+      storageBucket: "projekti1-642e0.firebasestorage.app",
+      messagingSenderId: "964141373793",
+      appId: "1:964141373793:web:35dca014cc25b599838d20",
+      measurementId: "G-T83PRZJES9"
+    };
+
+    // Inicializimi
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const provider = new GithubAuthProvider();
+
+    document.getElementById("githubBtn").addEventListener("click", async () => {
+      const out = document.getElementById("out");
+      try {
+        const result = await signInWithPopup(auth, provider);
+        const user = result.user;
+        out.textContent = `✅ I kyçur si: ${user.displayName || "Pa emër"}\nEmail: ${user.email || "s'ka email"}`;
+      } catch (error) {
+        out.textContent = `❌ Gabim: ${error.code || error.message}`;
+        console.error(error);
+      }
+    });
+  </script>
+</body>
+</html>
